@@ -49,7 +49,6 @@ class Cryptopia extends Exchange{
          curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode( $req ) );
       }
           // run the query
-      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
       curl_setopt($ch, CURLOPT_FRESH_CONNECT, TRUE); // Do Not Cache
       $res = curl_exec($ch);
       if ($res === false) throw new Exception('Could not get reply: '.curl_error($ch));
